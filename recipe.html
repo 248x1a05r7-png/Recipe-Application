@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Application</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+            margin: 0;
+        }
+
+        header {
+            background: #ff7043;
+            color: white;
+            padding: 20px;
+        }
+
+        input {
+            padding: 12px;
+            width: 60%;
+            margin: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #ff7043;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e64a19;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .recipe {
+            background: white;
+            width: 250px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        .recipe img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        #details {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 500px;
+            border-radius: 10px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽 Recipe Application</h1>
+    <p>Find your favourite recipes!</p>
+</header>
+
+<input type="text" id="search"
+placeholder="Search recipes...">
+
+<button onclick="searchRecipe()">Search</button>
+
+<div class="container" id="recipes"></div>
+
+<div id="details"></div>
+
+<script>
+
+const recipeList = [
+    {
+        name: "Veg Fried Rice",
+        image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=500",
+        ingredients: "Rice, Carrot, Beans, Onion, Oil, Salt",
+        steps: "1. Heat oil in a pan. 2. Add vegetables. 3. Add cooked rice and salt. 4. Mix well and serve."
+    },
+    {
+        name: "Pizza",
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500",
+        ingredients: "Pizza Base, Cheese, Tomato, Onion, Capsicum",
+        steps: "1. Place toppings on pizza base. 2. Add cheese. 3. Bake until cooked. 4. Serve hot."
+    },
+    {
+        name: "Pasta",
+        image: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500",
+        ingredients: "Pasta, Tomato Sauce, Onion, Oil, Salt",
+        steps: "1. Boil pasta. 2. Prepare tomato sauce. 3. Add pasta. 4. Mix and serve."
+    },
+    {
+        name: "Vegetable Salad",
+        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500",
+        ingredients: "Cucumber, Tomato, Carrot, Onion, Lemon",
+        steps: "1. Wash vegetables. 2. Cut into pieces. 3. Add lemon and salt. 4. Mix and serve."
+    }
+];
+
+function displayRecipes(data) {
+
+    let output = "";
+
+    data.forEach(recipe => {
+
+        output += `
+            <div class="recipe">
+
+                <img src="${recipe.image}" alt="${recipe.name}">
+
+                <h3>${recipe.name}</h3>
+
+                <button onclick="showDetails('${recipe.name}')">
+                    View Recipe
+                </button>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("recipes").innerHTML =
+        output || "No recipes found!";
+}
+
+function searchRecipe() {
+
+    let value = document.getElementById("search")
+        .value.toLowerCase().trim();
+
+    let filtered = recipeList.filter(recipe =>
+        recipe.name.toLowerCase().includes(value)
+    );
+
+    document.getElementById("details").style.display = "none";
+
+    displayRecipes(filtered);
+}
+
+function showDetails(name) {
+
+    let recipe = recipeList.find(item => item.name === name);
+
+    if (!recipe) return;
+
+    document.getElementById("details").style.display = "block";
+
+    document.getElementById("details").innerHTML = `
+        <h2>${recipe.name}</h2>
+
+        <h3>Ingredients</h3>
+        <p>${recipe.ingredients}</p>
+
+        <h3>Preparation Steps</h3>
+        <p>${recipe.steps}</p>
+
+        <button onclick="closeDetails()">Close</button>
+    `;
+}
+
+function closeDetails() {
+
+    document.getElementById("details").style.display = "none";
+}
+
+displayRecipes(recipeList);
+
+</script>
+
+</body>
+</html>
